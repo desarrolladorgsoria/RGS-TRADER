@@ -692,19 +692,27 @@ window.RGS.Jugadas = {
     this._arrancarIntervalo(game);
   },
   resolver: function (game) {
-    if (!game.jugadaActiva) { this.congelarBotones(game, false); return; }
-    const activo = game.jugadaActiva.activo;
-    const precioCierre = activo.precio;
-    const apertura = game.jugadaActiva.precioApertura;
-    const direccion = game.jugadaActiva.direccion;
-    const monto = game.jugadaActiva.monto;
-    let gano;
-    if (direccion === 'arriba') gano = precioCierre > apertura;
-    else if (direccion === 'abajo') gano = precioCierre < apertura;
-    else gano = false;
-    const c = game.contenedor;
-    const resultadoEl = c.querySelector('#resultado-jugada');
-    const nivelAntes = this.nivelActual(game);
+  if (!game.jugadaActiva) { this.congelarBotones(game, false); return; }
+
+  const activo = game.jugadaActiva.activo;
+  const precioCierre = activo.precio;
+  const apertura = game.jugadaActiva.precioApertura;
+  const direccion = game.jugadaActiva.direccion;
+  const monto = game.jugadaActiva.monto;
+
+  let gano;
+  if (direccion === 'arriba') gano = precioCierre > apertura;
+  else if (direccion === 'abajo') gano = precioCierre < apertura;
+  else gano = false;
+
+  const c = game.contenedor;
+  const resultadoEl = c.querySelector('#resultado-jugada');
+
+  const nivelAntes = this.nivelActual(game);
+
+  try {
+    if (gano) {
+      /* ... todo igual ... */
     try {
       if (gano) {
         const ganancia = monto * game.multiplicadorGanancia;
